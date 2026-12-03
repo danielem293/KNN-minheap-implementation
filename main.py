@@ -239,8 +239,13 @@ Y = df['survived']
 
 k_vals_check = range(1,20,2)
 
-X_norm = (X - X.mean()) / X.std()
-X_train, X_test, Y_train, Y_test = train_test_split(X_norm.values, Y.values, test_size=0.2, random_state=42)
+X_train, X_test, Y_train, Y_test = train_test_split(X.values, Y.values, test_size=0.2, random_state=42)
+
+train_mean = X_train.mean(axis=0)
+train_std = X_train.std(axis=0)
+
+X_train = (X_train - train_mean) / train_std
+X_test = (X_test - train_mean) / train_std
 
 reg_KNN = []
 impv_KNN = []
