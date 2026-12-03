@@ -12,13 +12,11 @@ The goal of this project was to understand the underlying mechanics of the algor
 
 ## Project Structure
 
-* `min_heap.py`: The priority queue implementation.
-* `knn.py`: The `KNNregressor` base class and the `KNNimproved` (weighted) subclass.
-* `main.py`: Loads data, runs the training/testing loop, and plots the comparison graph.
+- `main.py`: Contains the `min_heap`, `KNNregressor`, and `KNNimproved` classes, loads and preprocesses the data, runs the training/testing loop, and plots the comparison graph.
 
 ## Results & Analysis
 
-I compared the performance of the standard KNN against the Weighted KNN across different K values (1 to 25).
+I compared the performance of the standard KNN against the Weighted KNN across different K values (1 to 19).
 
 * **Best Accuracy:** about 80% was achieved with K=9.
 * **Regular vs. Weighted:** there was neglegable chance surprisingly in favour of the regular KNN, but overall performed the same, maybe due to too much noise in the data
