@@ -2,8 +2,6 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.integrate import quad
-from scipy.interpolate import interp1d
-from scipy.stats import linregress
 from sklearn.model_selection import train_test_split
 
 
@@ -197,7 +195,7 @@ x = age_data.index.values
 y = age_data.values
 
 x_graph = np.linspace(x.min(), x.max(), 100)
-# degree 3 is good because 4 is overfitting :)
+# degree 3 is good because 4 is overfitting
 coeffs = np.polyfit(x, y, deg=3)
 y_graph = np.polyval(coeffs, x_graph)
 plt.scatter(x, y,s = 4, alpha = 0.6, label = "data points")
@@ -224,11 +222,11 @@ plt.close()
 """
 the goal of the experiment:
 1) to see how accurate KNN can be in assessing to probability of surviving giving a new data point
-2) to comapre the regular to the weighted KNN that I've built to see which one works better
+2) to compare the regular to the weighted KNN that I've built to see which one works better
 3) to see what value of k(how many neighbors we check) will give the best result 
 
 haypothesis:
-the weighted KNN will be better and and k = 5 will be the best(just saying on gut feeling lol)
+the weighted KNN will be better and and k = 5 will be the best(just saying on gut feeling)
 """
 
 # Select only the relevant features for the model
@@ -284,7 +282,7 @@ plt.show()
 """
 findings:
 
-it seems like the accuracy of them both is about the same with maybe a neglegable 
+it seems like the accuracy of them both is about the same with maybe a negligible 
 improvement with the regular KNN, it also seems like between 7-10 is the best k
 (probably 9 according to the chart)
 
